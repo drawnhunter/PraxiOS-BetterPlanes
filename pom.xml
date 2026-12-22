@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>de.praxios</groupId>
+    <artifactId>PraxiOS-BetterPlanes</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>PraxiOS-BetterPlanes</name>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
+        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+    </properties>
+    <repositories>
+        <repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository>
+        <repository><id>jitpack</id><url>https://jitpack.io</url></repository>
+        <repository><id>extendedclip</id><url>https://repo.extendedclip.com/releases/</url></repository>
+    </repositories>
+    <dependencies>
+        <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>26.3.build.277-stable</version><scope>provided</scope></dependency>
+        <dependency><groupId>com.github.MilkBowl</groupId><artifactId>VaultAPI</artifactId><version>1.7.1</version><scope>provided</scope></dependency>
+        <dependency><groupId>me.clip</groupId><artifactId>placeholderapi</artifactId><version>2.11.6</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.xerial</groupId><artifactId>sqlite-jdbc</artifactId><version>3.54.1.0</version></dependency>
+        <dependency><groupId>org.xerial</groupId><artifactId>sqlite-jdbc</artifactId><version>3.54.1.0</version><classifier>natives-android</classifier></dependency>
+    </dependencies>
+    <build>
+        <finalName>PraxiOS-BetterPlanes-1.0.0</finalName>
+        <resources>
+            <resource><directory>src/main/resources</directory><filtering>true</filtering></resource>
+            <resource><directory>${project.basedir}</directory><includes><include>LICENSE</include><include>NOTICE.txt</include></includes><filtering>false</filtering></resource>
+        </resources>
+        <plugins>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version><configuration><showWarnings>true</showWarnings><showDeprecation>true</showDeprecation><compilerArgs><arg>-Xlint:all,-classfile</arg><arg>-Werror</arg></compilerArgs></configuration></plugin>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><version>3.5.1</version><executions><execution><phase>package</phase><goals><goal>shade</goal></goals><configuration>
+                <createDependencyReducedPom>false</createDependencyReducedPom>
+                <createSourcesJar>false</createSourcesJar>
+                <shadedArtifactAttached>false</shadedArtifactAttached>
+                <filters><filter><artifact>*:*</artifact><excludes><exclude>META-INF/*.SF</exclude><exclude>META-INF/*.DSA</exclude><exclude>META-INF/*.RSA</exclude><exclude>META-INF/SIG-*</exclude><exclude>META-INF/MANIFEST.MF</exclude></excludes></filter><filter><artifact>org.xerial:sqlite-jdbc</artifact><excludes><exclude>META-INF/maven/org.xerial/sqlite-jdbc/*</exclude></excludes></filter></filters>
+                <transformers><transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/><transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer"/></transformers>
+            </configuration></execution></executions></plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,14 @@
+PraxiOS: Better Planes 1.0.0
+Copyright (C) 2026 PraxiOS
+
+The original PraxiOS-BetterPlanes source code is licensed under the GNU Affero General Public License, version 3 or (at your option) any later version (AGPL-3.0-or-later). See LICENSE for the complete license text. Corresponding source is supplied as PraxiOS-BetterPlanes-Source-1.0.0.zip.
+
+Third-party components are not relicensed by this notice:
+- Paper API: GPL-3.0; compile-time API supplied by Paper at runtime.
+- Adventure and JOML: supplied by Paper at runtime under their respective licenses.
+- Xerial SQLite JDBC 3.54.1.0 and its native classifiers: Apache-2.0; embedded unmodified, including service descriptors and native libraries.
+- SQLite: public domain; embedded by sqlite-jdbc.
+- VaultAPI 1.7.1 and PlaceholderAPI 2.11.6: optional compile-time APIs only, not embedded.
+
+Gradle Wrapper is distributed under Apache-2.0. Shadow is a build tool and is not embedded in the plugin.
+No third-party source code has been copied into the original plugin sources.

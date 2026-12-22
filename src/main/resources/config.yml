@@ -1,0 +1,144 @@
+language: de
+remote-interaction-radius: 12.0
+fleet-limit:
+  enabled: false
+  default: 3
+  groups:
+    vip: 5
+    mvp: 10
+    airline: 25
+disabled-worlds: [world_nether, world_the_end]
+allow-passenger-combat: false
+block-enderchest-storage: false
+audio:
+  enabled: true
+  master-volume-multiplier: 1.0
+  assume-pack-installed: false
+  vanilla-fallback-enabled: true
+disassembly-seconds: 8
+chunk-brake:
+  soft-distance: 48
+  hard-distance: 16
+  soft-speed-factor: 0.40
+  load-cooldown-ticks: 20
+physics:
+  throttle-response-per-tick: 0.08
+  speed-response-per-tick: 0.08
+  brake-response-per-tick: 0.15
+  reverse-delay-ticks: 8
+  powered-reverse-bps: -2.5
+  manual-reverse-bps: -1.2
+  max-step-height: 0.5
+economy:
+  rename-cost: 0.0
+surfaces:
+  multipliers:
+    default: 1.0
+    rain: 0.85
+    water: 1.10
+  paved:
+    - STONE
+    - STONE_BRICKS
+    - SMOOTH_STONE
+    - POLISHED_ANDESITE
+    - POLISHED_DIORITE
+    - POLISHED_GRANITE
+    - DEEPSLATE_TILES
+    - BLACKSTONE
+    - CONCRETE
+  rough:
+    - GRASS_BLOCK
+    - DIRT
+    - COARSE_DIRT
+    - PODZOL
+    - SAND
+    - RED_SAND
+    - GRAVEL
+    - SOUL_SAND
+    - SOUL_SOIL
+    - MUD
+fuels:
+  CHARCOAL: 200
+  COAL: 200
+  DRIED_KELP_BLOCK: 350
+  BLAZE_ROD: 500
+  COAL_BLOCK: 2000
+recipes:
+  enabled: true
+  parts: true
+  kits: true
+  tools: true
+  modules: true
+resource-pack:
+  send-on-join: false
+  url: ""
+  sha1: ""
+  required: false
+  prompt: "Optional: install the Better Plans item texture pack. Vanilla items remain usable without it."
+classes:
+  GYROCOPTER:
+    max-speed-bps: 16.0
+    min-takeoff-speed-bps: 4.5
+    max-altitude-y: 200.0
+    turn-rate-deg-per-tick: 3.4
+    max-roll-deg: 20.0
+    max-hull: 75.0
+    max-fuel: 900.0
+    fuel-per-sec: 1.0
+    seats: 1
+    cargo-slots: 6
+    custom-model-data: 0
+  SCOUT_BIPLANE:
+    max-speed-bps: 22.0
+    min-takeoff-speed-bps: 9.5
+    max-altitude-y: 260.0
+    turn-rate-deg-per-tick: 2.6
+    max-roll-deg: 32.0
+    max-hull: 100.0
+    max-fuel: 1200.0
+    fuel-per-sec: 1.2
+    seats: 2
+    cargo-slots: 9
+    custom-model-data: 0
+  FLOATPLANE:
+    max-speed-bps: 20.0
+    min-takeoff-speed-bps: 10.5
+    max-altitude-y: 260.0
+    turn-rate-deg-per-tick: 2.1
+    max-roll-deg: 24.0
+    max-hull: 130.0
+    max-fuel: 1600.0
+    fuel-per-sec: 1.5
+    seats: 2
+    cargo-slots: 18
+    custom-model-data: 0
+  CARGO_TWIN:
+    max-speed-bps: 25.0
+    min-takeoff-speed-bps: 13.5
+    max-altitude-y: 260.0
+    turn-rate-deg-per-tick: 1.5
+    max-roll-deg: 18.0
+    max-hull: 220.0
+    max-fuel: 2800.0
+    fuel-per-sec: 2.4
+    seats: 4
+    cargo-slots: 36
+    custom-model-data: 0
+item-models:
+  PROPELLER: {key: "praxios_planes:propeller", id: 7410001}
+  WING_SET: {key: "praxios_planes:wing_set", id: 7410002}
+  FUSELAGE: {key: "praxios_planes:fuselage", id: 7410003}
+  LIGHT_ENGINE: {key: "praxios_planes:light_engine", id: 7410004}
+  HEAVY_TWIN_ENGINE: {key: "praxios_planes:heavy_twin_engine", id: 7410005}
+  REPAIR_WRENCH: {key: "praxios_planes:repair_wrench", id: 7410010}
+  PILOT_BOOK: {key: "praxios_planes:pilot_book", id: 7410011}
+  GYROCOPTER: {key: "praxios_planes:kit_gyrocopter", id: 7410021}
+  SCOUT_BIPLANE: {key: "praxios_planes:kit_scout_biplane", id: 7410022}
+  FLOATPLANE: {key: "praxios_planes:kit_floatplane", id: 7410023}
+  CARGO_TWIN: {key: "praxios_planes:kit_cargo_twin", id: 7410024}
+  PACKED_PLANE: {key: "praxios_planes:packed_plane_crate", id: 7410025}
+  EXTRA_FUEL_TANK: {key: "praxios_planes:module_extra_fuel_tank", id: 7410031}
+  REINFORCED_PROPELLER: {key: "praxios_planes:module_reinforced_propeller", id: 7410032}
+  AMPHIBIOUS_FLOATS: {key: "praxios_planes:module_amphibious_floats", id: 7410033}
+  EMERGENCY_PARACHUTE: {key: "praxios_planes:module_emergency_parachute", id: 7410034}
+  AUTOPILOT_STABILIZER: {key: "praxios_planes:module_autopilot_stabilizer", id: 7410035}

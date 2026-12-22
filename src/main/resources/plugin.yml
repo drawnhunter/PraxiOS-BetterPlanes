@@ -1,0 +1,29 @@
+name: PraxiOS-BetterPlanes
+version: '${version}'
+main: de.praxios.planes.PraxiOSBetterPlanesPlugin
+api-version: '26.3'
+folia-supported: true
+softdepend: [Vault, PlaceholderAPI, BlockLords, CannabisCraft, BetterHorses]
+commands:
+  betterplanes:
+    description: PraxiOS Better Planes
+    aliases: [bp, planes]
+    usage: /bp help
+permissions:
+  praxios.planes.use:
+    default: true
+  praxios.planes.craft.*:
+    default: true
+    children:
+      praxios.planes.craft.parts: true
+      praxios.planes.craft.kits: true
+      praxios.planes.craft.tools: true
+      praxios.planes.craft.modules: true
+  praxios.planes.rename:
+    default: true
+  praxios.planes.rename.color:
+    default: op
+  praxios.planes.admin:
+    default: op
+  praxios.planes.limit.unlimited:
+    default: false

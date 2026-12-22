@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/recovery_compass"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7410035
+      },
+      "model": "praxios_planes:item/module_autopilot_stabilizer"
+    }
+  ]
+}

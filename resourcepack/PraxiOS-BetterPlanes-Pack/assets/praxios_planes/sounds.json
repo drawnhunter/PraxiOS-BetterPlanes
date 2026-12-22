@@ -1,0 +1,38 @@
+{
+  "engine.start": {
+    "sounds": [
+      {
+        "name": "praxios_planes:engine_start",
+        "stream": false
+      }
+    ],
+    "subtitle": "Flugzeugmotor startet"
+  },
+  "engine.loop": {
+    "sounds": [
+      {
+        "name": "praxios_planes:engine_loop",
+        "stream": false
+      }
+    ],
+    "subtitle": "Propellermotor läuft"
+  },
+  "engine.stop": {
+    "sounds": [
+      {
+        "name": "praxios_planes:engine_stop",
+        "stream": false
+      }
+    ],
+    "subtitle": "Flugzeugmotor stoppt"
+  },
+  "engine.sputter": {
+    "sounds": [
+      {
+        "name": "praxios_planes:engine_sputter",
+        "stream": false
+      }
+    ],
+    "subtitle": "Motor stottert"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/breeze_rod"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7410001
+      },
+      "model": "praxios_planes:item/propeller"
+    }
+  ]
+}

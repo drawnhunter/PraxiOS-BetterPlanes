@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/chest_minecart"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7410024
+      },
+      "model": "praxios_planes:item/kit_cargo_twin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7410025
+      },
+      "model": "praxios_planes:item/packed_plane_crate"
+    }
+  ]
+}
