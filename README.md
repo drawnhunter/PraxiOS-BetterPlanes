@@ -141,7 +141,7 @@ NumPy is used for synthesis. Encoding uses global ffmpeg when available or a loc
 
 ## Release notes and known limitation
 
-See [CHANGELOG.md](CHANGELOG.md) and the [German SpigotMC handover](GEMINI_SPIGOTMC_RELEASE_PROTOKOLL.md).
+See [CHANGELOG.md](CHANGELOG.md) and [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
 
 A small visual wobble may remain during acceleration. It was reviewed during the live acceptance test and considered acceptable. Rendering is still being refined; no claim is made that all interpolation effects are eliminated.
 
