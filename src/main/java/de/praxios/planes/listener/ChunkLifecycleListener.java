@@ -89,6 +89,7 @@ public final class ChunkLifecycleListener implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
+        plugin.navigation().onQuit(event.getPlayer());
         var session = plugin.guiManager().renameSessions().get(event.getPlayer().getUniqueId());
         if (session != null) session.cancel(false);
         plugin.planeManager().cancelDisassembly(event.getPlayer());

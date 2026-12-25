@@ -15,6 +15,16 @@ audio:
   master-volume-multiplier: 1.0
   assume-pack-installed: false
   vanilla-fallback-enabled: true
+beacons:
+  enabled: true
+  max-public-per-player: 2
+  autopilot-handover-radius: 60.0
+hangar-dock:
+  enabled: true
+  scan-radius-default: 4
+  scan-radius-cargo-twin: 5
+  tick-interval: 10
+  items-per-cycle: 4
 disassembly-seconds: 8
 chunk-brake:
   soft-distance: 48
@@ -142,3 +152,6 @@ item-models:
   AMPHIBIOUS_FLOATS: {key: "praxios_planes:module_amphibious_floats", id: 7410033}
   EMERGENCY_PARACHUTE: {key: "praxios_planes:module_emergency_parachute", id: 7410034}
   AUTOPILOT_STABILIZER: {key: "praxios_planes:module_autopilot_stabilizer", id: 7410035}
+  AIRFIELD_BEACON: {key: "praxios_planes:airfield_beacon", id: 7410036}
+  SATELLITE_DISH_OFF: {key: "praxios_planes:satellite_dish_off", id: 7410037}
+  SATELLITE_DISH_ON: {key: "praxios_planes:satellite_dish_on", id: 7410038}

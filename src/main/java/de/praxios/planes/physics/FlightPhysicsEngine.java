@@ -151,6 +151,7 @@ public final class FlightPhysicsEngine {
         }
         if (plane.activeTicks() % 4 == 0) {
             manager.autoRefuel(managed);
+            plugin.navigation().tick(managed, pilot);
             if (pilot != null) sendHud(pilot, plane, settings);
         }
         plugin.audio().tick(managed);

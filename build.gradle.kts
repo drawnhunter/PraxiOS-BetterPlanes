@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "de.praxios"
-version = "1.0.0"
+version = "1.1.0"
 
 repositories {
     mavenCentral()
@@ -43,9 +43,10 @@ tasks.withType<JavaCompile> {
 }
 
 tasks.processResources {
-    inputs.property("version", project.version)
+    val releaseVersion = project.version.toString()
+    inputs.property("version", releaseVersion)
     filesMatching("plugin.yml") {
-        expand("version" to project.version)
+        expand("version" to releaseVersion)
     }
 }
 

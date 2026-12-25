@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.0 – 2026-12-25
+
+### Airfield radio beacons and navigation
+
+- Added craftable piston-based radio beacons with owner configuration, categories, private/shared/public visibility and public-beacon limits.
+- Added animated satellite-dish displays with separate offline/online 32×32 textures and compact 3D models; normal pistons and iron trapdoors retain their vanilla appearance.
+- Added redstone-controlled extension/retraction, safe placement and breaking, explosion and foreign-piston protection, duplicate healing and persistent SQLite storage.
+- Added the beacon navigation GUI, `/bp nav`, `/bp nav off`, cockpit compass BossBar and GPS course guidance for aircraft with the autopilot stabilizer.
+- Added automatic manual-handover inside the configured approach radius and immediate signal-loss handling.
+
+### Automated hangar and pier docks
+
+- Added nearby hopper docks for refueling, cargo loading and cargo unloading without a dock-specific global hopper-event listener.
+- Added copper-variant fuel docks, iron-block loading docks, floor/under-iron unloading docks and anti-loop rules.
+- Added vanilla hopper redstone-disable support, claim checks, protected-item guards, large-fuel overflow protection and configurable transfer limits.
+- Dock work sleeps after three idle cycles and only runs while aircraft and hoppers belong to the same Folia region. Transfers requiring claim checks pause while the owner is offline.
+
+### Verification and assets
+
+- Updated all supplied sprites to 32×32 RGBA using nearest-neighbor scaling and retained vanilla resource-pack fallbacks.
+- Added navigation bearing/compass coverage and hardened delayed beacon refreshes against removed blocks.
+- Load beacons only after SQLite schema migration and prevent all new dock tasks once plugin shutdown begins.
+- Release verification covers Gradle, Maven, extracted-source reproducibility, Paper integration and a real server restart.
+
 ## 1.0.0 – 2026-12-22
 
 Initial public release of PraxiOS: Better Planes.

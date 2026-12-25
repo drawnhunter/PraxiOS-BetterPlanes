@@ -12,11 +12,15 @@ import de.praxios.planes.crafting.PlaneItemFactory;
 import de.praxios.planes.crafting.PlaneRecipeRegistry;
 import de.praxios.planes.gui.FleetOverviewGui;
 import de.praxios.planes.hook.HookManager;
+import de.praxios.planes.listener.BeaconListener;
 import de.praxios.planes.listener.ChunkLifecycleListener;
 import de.praxios.planes.listener.CraftingAndStorageGuardListener;
 import de.praxios.planes.listener.PilotInputListener;
 import de.praxios.planes.listener.PlaneInteractionListener;
 import de.praxios.planes.model.PlaneInstance;
+import de.praxios.planes.physics.BeaconManager;
+import de.praxios.planes.physics.BeaconNavigationManager;
+import de.praxios.planes.physics.HangarDockManager;
 import de.praxios.planes.physics.PlaneAudioEngine;
 import de.praxios.planes.physics.PlaneManager;
 import de.praxios.planes.storage.PlanePdcKeys;
@@ -43,6 +47,9 @@ public final class PraxiOSBetterPlanesPlugin extends JavaPlugin {
     private GuiManager guiManager;
     private PlaneAudioEngine audio;
     private PlaneManager planeManager;
+    private BeaconManager beacons;
+    private BeaconNavigationManager navigation;
+    private HangarDockManager dock;
     private HookManager hooks;
     private TransferHandshakeManager transfers;
     private PraxiOSServiceBridge serviceBridge;
@@ -63,12 +70,17 @@ public final class PraxiOSBetterPlanesPlugin extends JavaPlugin {
         guiManager = new GuiManager(this);
         planeManager = new PlaneManager(this);
         audio = new PlaneAudioEngine(this);
+        beacons = new BeaconManager(this);
+        navigation = new BeaconNavigationManager(this);
+        dock = new HangarDockManager(this);
         hooks = new HookManager(this);
         transfers = new TransferHandshakeManager(this);
         serviceBridge = new PraxiOSServiceBridge(this);
 
         getServer().getPluginManager().registerEvents(guiManager, this);
         getServer().getPluginManager().registerEvents(audio, this);
+        getServer().getPluginManager().registerEvents(new BeaconListener(this), this);
+        getServer().getPluginManager().registerEvents(dock, this);
         getServer().getPluginManager().registerEvents(new ChunkLifecycleListener(this), this);
         getServer().getPluginManager().registerEvents(new PilotInputListener(this), this);
         getServer().getPluginManager().registerEvents(new PlaneInteractionListener(this), this);
@@ -85,7 +97,10 @@ public final class PraxiOSBetterPlanesPlugin extends JavaPlugin {
         } catch (ClassNotFoundException exception) {
             getLogger().severe("SQLite JDBC driver is missing; placements remain locked: " + exception.getMessage());
         }
-        repository.initialize().thenAccept(success -> scheduler.runGlobal(() -> getLogger().info("SQLite JDBC verified with SELECT 1; database ready")))
+        repository.initialize().thenAccept(success -> scheduler.runGlobal(() -> {
+            beacons.initialize();
+            getLogger().info("SQLite JDBC verified with SELECT 1; database ready");
+        }))
                 .exceptionally(error -> {
                     getLogger().severe("SQLite initialization failed; Better Planes remains safely locked: " + error.getMessage());
                     return null;
@@ -99,6 +114,9 @@ public final class PraxiOSBetterPlanesPlugin extends JavaPlugin {
         if (guiManager != null) guiManager.closeAll();
         if (planeManager != null) planeManager.shutdown();
         if (audio != null) audio.shutdown();
+        if (navigation != null) navigation.shutdown();
+        if (beacons != null) beacons.shutdown();
+        if (dock != null) dock.shutdown();
         if (serviceBridge != null) serviceBridge.unregister();
         if (recipes != null) recipes.unregisterAll();
         if (repository != null) repository.close(5000);
@@ -110,6 +128,7 @@ public final class PraxiOSBetterPlanesPlugin extends JavaPlugin {
         config.reload();
         messages.reload();
         recipes.registerAll();
+        dock.shutdown();
     }
 
     public Component displayName(PlaneInstance plane) {
@@ -129,6 +148,9 @@ public final class PraxiOSBetterPlanesPlugin extends JavaPlugin {
     public GuiManager guiManager() { return guiManager; }
     public PlaneAudioEngine audio() { return audio; }
     public PlaneManager planeManager() { return planeManager; }
+    public BeaconManager beacons() { return beacons; }
+    public BeaconNavigationManager navigation() { return navigation; }
+    public HangarDockManager dock() { return dock; }
     public HookManager hooks() { return hooks; }
     public TransferHandshakeManager transfers() { return transfers; }
     public PraxiOSServiceBridge serviceBridge() { return serviceBridge; }

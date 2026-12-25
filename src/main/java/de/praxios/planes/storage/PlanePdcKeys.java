@@ -4,10 +4,11 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.Plugin;
 
 public final class PlanePdcKeys {
-    public enum ItemType { CRAFT_PART, PLANE_KIT, PACKED_PLANE, UPGRADE_MODULE, REPAIR_WRENCH, PILOT_MENU_BOOK }
-    public enum EntityRole { ROOT, PART, SEAT, HITBOX }
+    public enum ItemType { CRAFT_PART, PLANE_KIT, PACKED_PLANE, UPGRADE_MODULE, REPAIR_WRENCH, PILOT_MENU_BOOK, AIRFIELD_BEACON }
+    public enum EntityRole { ROOT, PART, SEAT, HITBOX, BEACON_DISH }
 
     public final NamespacedKey planeUuid;
+    public final NamespacedKey beaconUuid;
     public final NamespacedKey entityRole;
     public final NamespacedKey parentPlaneUuid;
     public final NamespacedKey partId;
@@ -35,6 +36,7 @@ public final class PlanePdcKeys {
 
     public PlanePdcKeys(Plugin plugin) {
         planeUuid = key(plugin, "plane_uuid");
+        beaconUuid = key(plugin, "beacon_uuid");
         entityRole = key(plugin, "entity_role");
         parentPlaneUuid = key(plugin, "parent_plane_uuid");
         partId = key(plugin, "part_id");

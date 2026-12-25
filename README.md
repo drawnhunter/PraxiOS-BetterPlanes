@@ -20,17 +20,17 @@ Optional integrations: Vault, PlaceholderAPI, BlockLords, CannabisCraft and Bett
 
 Download the latest packages from [GitHub Releases](https://github.com/drawnhunter/PraxiOS-BetterPlanes/releases/latest):
 
-- `PraxiOS-BetterPlanes-1.0.0.jar` – server plugin
+- `PraxiOS-BetterPlanes-1.1.0.jar` – server plugin
 - `PraxiOS-BetterPlanes-ResourcePack-26.3.zip` – optional item textures and engine audio
-- `PraxiOS-BetterPlanes-Source-1.0.0.zip` – corresponding AGPL source
-- `PraxiOS-BetterPlanes-1.0.0.zip` – complete bundle
+- `PraxiOS-BetterPlanes-Source-1.1.0.zip` – corresponding AGPL source
+- `PraxiOS-BetterPlanes-1.1.0.zip` – complete bundle
 
 The resource pack is optional. Players without it can use the vanilla audio fallback.
 
 ## Installation
 
 1. Back up the server and `plugins/PraxiOS-BetterPlanes/`.
-2. Place `PraxiOS-BetterPlanes-1.0.0.jar` in `plugins/`.
+2. Place `PraxiOS-BetterPlanes-1.1.0.jar` in `plugins/`.
 3. Start the server with Java 25 and Paper 26.3.
 4. Check the log for `SQLite JDBC verified with SELECT 1; database ready`.
 5. Optionally distribute `PraxiOS-BetterPlanes-ResourcePack-26.3.zip` to players.
@@ -75,6 +75,26 @@ Modules include an extra fuel tank, reinforced propeller, amphibious floats, eme
 
 Dashboards more than 12 blocks away or in another world are read-only. Packed aircraft do not count against the optional fleet limit. The limit is disabled by default and supports groups and numeric permissions.
 
+## Radio beacons and GPS
+
+Craft an `AIRFIELD_BEACON` with a redstone torch, compass, copper, copper block and iron, or use `/bp give <player> airfield_beacon`. Place the upward-facing piston with one clear block above it. A lever or another redstone signal extends the piston and brings the satellite dish online.
+
+The owner can right-click the beacon to set its name, category, visibility and dish direction. `PRIVATE`, `SHARED` and `PUBLIC` modes are available; public beacons are limited per player. Normal pistons and iron trapdoors are unaffected by the resource pack.
+
+Use `/bp nav`, the Aviation Hub or cockpit navigation button to select an online beacon in the same world. The compass BossBar shows distance, bearing and turn direction. With an autopilot stabilizer installed and autopilot enabled, the aircraft follows the beacon course and returns control inside the approach radius. `/bp nav off` clears the target. Shutting down or removing a targeted beacon immediately clears navigation.
+
+## Hangar and pier docks
+
+Park the aircraft with its engine off near ordinary hoppers:
+
+- Hopper facing any supported copper block: transfer one valid fuel item per cycle, with overflow protection for large fuels.
+- Hopper facing an iron block: load up to four items per cycle into the aircraft.
+- Floor hopper below the fuselage or hopper below an iron block without an inbound loader: unload up to four items per cycle.
+
+A redstone-disabled hopper stays inactive. Nested plane kits and protected storage items are rejected. Dock scans stop after three idle cycles and never use a global hopper-event listener. On Folia, the aircraft and hopper must belong to the same region. Claim-protected transfers pause while the aircraft owner is offline.
+
+Configuration is available under `beacons` and `hangar-dock` in `config.yml`; existing databases are upgraded non-destructively.
+
 ## Engine audio
 
 The resource pack contains real mono Ogg Vorbis files at 44.1 kHz:
@@ -97,13 +117,15 @@ Custom WAV, MP3 or OGG samples can be placed in `tools/raw_sounds/`. Run `python
 - `/bp` – Aviation Hub
 - `/bp book` – receive the pilot compendium
 - `/bp recipes` – interactive recipe catalog
+- `/bp nav` – select a visible radio beacon for the targeted aircraft
+- `/bp nav off` – clear the current navigation target
 - `/bp control <comfort|pilot>` – select control profile
 - `/bp accept` / `/bp deny` – respond to an ownership offer
 - Right-click with the pilot compendium – open the hub
 
 ### Administration
 
-- `/bp give <player> <item> [amount]` – give kits, parts, modules, tools or books
+- `/bp give <player> <item> [amount]` – give kits, parts, modules, tools, books or `airfield_beacon`
 - `/bp part`, `/bp module`, `/bp wrench` – backward-compatible aliases
 - `/bp inspect <player>` – inspect a player's fleet
 - `/bp repair` – repair the targeted aircraft
@@ -112,7 +134,7 @@ Custom WAV, MP3 or OGG samples can be placed in `tools/raw_sounds/`. Run `python
 ## Permissions
 
 - `praxios.planes.use` – default: all players
-- `praxios.planes.craft.parts`, `.kits`, `.tools`, `.modules` – default: all players
+- `praxios.planes.craft.parts`, `.kits`, `.tools`, `.modules`, `.beacons` – default: all players
 - `praxios.planes.rename` – default: all players
 - `praxios.planes.rename.color` – default: OP
 - `praxios.planes.admin` – default: OP
@@ -129,7 +151,7 @@ Both build systems use Java 25.
 ./mvnw clean package -B -ntp
 ```
 
-The Gradle artifact is written to `build/libs/PraxiOS-BetterPlanes-1.0.0.jar`. Maven writes the shaded artifact to `target/PraxiOS-BetterPlanes-1.0.0.jar`. Reproducibility has been verified independently from the extracted source archive with both toolchains.
+The Gradle artifact is written to `build/libs/PraxiOS-BetterPlanes-1.1.0.jar`. Maven writes the shaded artifact to `target/PraxiOS-BetterPlanes-1.1.0.jar`. Reproducibility has been verified independently from the extracted source archive with both toolchains.
 
 Run the sound pipeline with:
 
@@ -149,4 +171,4 @@ A small visual wobble may remain during acceleration. It was reviewed during the
 
 PraxiOS: Better Planes is licensed under **GNU AGPL-3.0-or-later**. See [LICENSE](LICENSE) and [NOTICE.txt](NOTICE.txt).
 
-The corresponding source is supplied in this repository and as `PraxiOS-BetterPlanes-Source-1.0.0.zip` in each release. Third-party components retain their respective licenses.
+The corresponding source is supplied in this repository and as `PraxiOS-BetterPlanes-Source-1.1.0.zip` in each release. Third-party components retain their respective licenses.

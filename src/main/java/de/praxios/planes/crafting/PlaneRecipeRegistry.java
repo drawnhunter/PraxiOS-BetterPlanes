@@ -55,6 +55,13 @@ public final class PlaneRecipeRegistry {
         if (config.recipeGroup("kits")) registerKits();
         if (config.recipeGroup("tools")) registerTools();
         if (config.recipeGroup("modules")) registerModules();
+        if (config.recipeGroup("beacons")) registerBeacons();
+    }
+
+    private void registerBeacons() {
+        register("airfield_beacon", "beacons", items.createAirfieldBeacon(), new String[]{"_R_", "CMC", "IBI"}, choices(
+                'R', vanilla(Material.REDSTONE_TORCH), 'C', vanilla(Material.COPPER_INGOT), 'M', vanilla(Material.COMPASS),
+                'I', vanilla(Material.IRON_INGOT), 'B', vanilla(Material.COPPER_BLOCK)));
     }
 
     public void unregisterAll() {

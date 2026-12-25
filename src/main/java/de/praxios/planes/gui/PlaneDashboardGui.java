@@ -91,6 +91,7 @@ public final class PlaneDashboardGui extends PraxiOSGui {
         inventory.setItem(23, item(Material.CHEST_MINECART, planes.messages().component("gui.cargo-button"), List.of()));
         inventory.setItem(29, item(Material.NOTE_BLOCK, planes.messages().component("gui.audio-button", Map.of("mode", planes.audio().audioMode(player).name())),
                 List.of(planes.messages().component("gui.audio-lore"))));
+        inventory.setItem(30, item(Material.COMPASS, planes.messages().component("beacon.nav-button"), List.of(planes.messages().component("beacon.nav-lore"))));
         inventory.setItem(32, item(Material.HOPPER, planes.messages().component("gui.auto-refuel", Map.of("state", Boolean.toString(plane.autoRefuel()))), List.of()));
         inventory.setItem(16, item(Material.TRIPWIRE_HOOK, planes.messages().component("gui.access", Map.of("mode", plane.accessMode().name())), List.of()));
         inventory.setItem(25, item(Material.PLAYER_HEAD, planes.messages().component("gui.trust-button"), List.of()));
@@ -189,6 +190,7 @@ public final class PlaneDashboardGui extends PraxiOSGui {
             }
             case 23 -> { planes.planeManager().openCargo(player, managed); return; }
             case 29 -> planes.audio().cycle(player);
+            case 30 -> { planes.guiManager().open(player, new de.praxios.planes.gui.BeaconNavigationGui(planes)); return; }
             case 32 -> {
                 if (!planes.planeManager().hasPermission(player, managed, TrustPermission.REFUEL_REPAIR)) return;
                 plane.autoRefuel(!plane.autoRefuel());
@@ -215,6 +217,12 @@ public final class PlaneDashboardGui extends PraxiOSGui {
         planes.repository().savePlane(plane, false);
         SoundPalette.click(player);
         render(player);
+    }
+
+    @Override
+    public void onClose(Player player) {
+        PlaneManager.ManagedPlane managed = managed(player);
+        if (managed != null) planes.dock().wake(managed);
     }
 
     private void renderSnapshot(Player player) {

@@ -316,6 +316,8 @@ public final class PlaneManager {
     public void unregister(ManagedPlane managed) {
         UUID plane = managed.plane().planeUuid();
         plugin.audio().forget(managed);
+        plugin.navigation().off(managed);
+        plugin.dock().stop(managed);
         planes.remove(plane, managed);
         entities.entrySet().removeIf(entry -> entry.getValue() == managed);
         pilots.entrySet().removeIf(entry -> entry.getValue().equals(plane));
@@ -361,6 +363,7 @@ public final class PlaneManager {
         }
         for (ScheduledTaskHandle handle : refuelTasks.values()) handle.cancel();
         refuelTasks.clear();
+        plugin.dock().shutdown();
         controlProfiles.clear();
     }
 
@@ -429,6 +432,7 @@ public final class PlaneManager {
     }
 
     public void onDismount(Player player, ManagedPlane managed) {
+        plugin.navigation().off(managed);
         pilots.remove(player.getUniqueId());
         if (managed.plane().onGround()) stopEngine(managed);
         cancelDisassembly(managed, false);
@@ -447,6 +451,7 @@ public final class PlaneManager {
         }
         boolean wasRunning = plane.engineRunning();
         plane.engineRunning(true);
+        plugin.dock().stop(managed);
         plane.noPilotTicks(0);
         if (!wasRunning) plugin.audio().start(managed);
         physics.ensureActive(managed);
@@ -465,6 +470,7 @@ public final class PlaneManager {
         plane.autopilotAltitude(false);
         if (wasRunning) plugin.audio().stop(managed);
         if (plane.onGround() && !towSessions.containsKey(plane.planeUuid())) plane.stopTask();
+        if (!shuttingDown) plugin.dock().wake(managed);
     }
 
     public void ensureActive(ManagedPlane managed) { physics.ensureActive(managed); }
@@ -541,6 +547,7 @@ public final class PlaneManager {
         if (!allSeatsEmpty(managed)) { plugin.messages().send(player, "seats-not-empty"); return false; }
         if (!cargoEmpty(managed)) { plugin.messages().send(player, "cargo-not-empty"); return false; }
         plane.disassembling(true);
+        plugin.dock().stop(managed);
         closeCargoViewers(managed);
         Disassembly session = new Disassembly(player.getUniqueId(), player.getLocation(), plane.hullHealth(), plugin.config().disassemblySeconds());
         disassemblies.put(plane.planeUuid(), session);
@@ -799,6 +806,7 @@ public final class PlaneManager {
         PlaneTowSession session = towSessions.remove(managed.plane().planeUuid());
         if (session != null) session.stop();
         if (managed.plane().onGround() && !managed.plane().engineRunning()) managed.plane().stopTask();
+        plugin.dock().wake(managed);
     }
 
     public PlaneTowSession tow(ManagedPlane managed) { return towSessions.get(managed.plane().planeUuid()); }

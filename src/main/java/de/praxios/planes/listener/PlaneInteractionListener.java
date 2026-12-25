@@ -40,6 +40,7 @@ public final class PlaneInteractionListener implements Listener {
         ItemStack item = event.getItem();
         if (!plugin.items().isCustom(item)) return;
         var type = plugin.items().itemType(item);
+        if (type == de.praxios.planes.storage.PlanePdcKeys.ItemType.AIRFIELD_BEACON) return;
         if (type == de.praxios.planes.storage.PlanePdcKeys.ItemType.PILOT_MENU_BOOK && (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)) {
             event.setCancelled(true);
             plugin.guiManager().open(event.getPlayer(), new de.praxios.planes.gui.AviationHubGui(plugin));
@@ -151,7 +152,9 @@ public final class PlaneInteractionListener implements Listener {
         return false;
     }
 
-    @EventHandler public void onBlockPlace(BlockPlaceEvent event) { if (plugin.items().isCustom(event.getItemInHand())) event.setCancelled(true); }
+    @EventHandler public void onBlockPlace(BlockPlaceEvent event) {
+        if (plugin.items().isCustom(event.getItemInHand()) && plugin.items().itemType(event.getItemInHand()) != de.praxios.planes.storage.PlanePdcKeys.ItemType.AIRFIELD_BEACON) event.setCancelled(true);
+    }
     @EventHandler public void onEntityPlace(EntityPlaceEvent event) {
         Player player = event.getPlayer();
         if (player == null || event.getHand() == null) return;

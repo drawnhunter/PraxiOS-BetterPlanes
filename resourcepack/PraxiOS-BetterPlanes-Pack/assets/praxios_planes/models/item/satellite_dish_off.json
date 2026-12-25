@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "copper": "minecraft:block/copper_block",
+    "iron": "minecraft:block/iron_block",
+    "dish": "praxios_planes:item/satellite_dish_off",
+    "receiver": "minecraft:block/coal_block",
+    "particle": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "name": "copper_swivel_base",
+      "from": [5, 0, 5],
+      "to": [11, 1.5, 11],
+      "faces": {
+        "down": {"texture": "#copper"},
+        "up": {"texture": "#copper"},
+        "north": {"texture": "#copper"},
+        "south": {"texture": "#copper"},
+        "west": {"texture": "#copper"},
+        "east": {"texture": "#copper"}
+      }
+    },
+    {
+      "name": "stepped_iron_carrier",
+      "from": [3, 1.5, 3],
+      "to": [13, 2.2, 13],
+      "faces": {
+        "down": {"texture": "#iron"},
+        "up": {"texture": "#iron"},
+        "north": {"texture": "#iron"},
+        "south": {"texture": "#iron"},
+        "west": {"texture": "#iron"},
+        "east": {"texture": "#iron"}
+      }
+    },
+    {
+      "name": "horizontal_sprite_dish",
+      "from": [1, 2.2, 1],
+      "to": [15, 2.5, 15],
+      "faces": {
+        "down": {"texture": "#dish", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#dish", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "name": "central_receiver_arm",
+      "from": [7.45, 2.5, 7.45],
+      "to": [8.55, 6.25, 8.55],
+      "faces": {
+        "down": {"texture": "#iron"},
+        "up": {"texture": "#iron"},
+        "north": {"texture": "#iron"},
+        "south": {"texture": "#iron"},
+        "west": {"texture": "#iron"},
+        "east": {"texture": "#iron"}
+      }
+    },
+    {
+      "name": "receiver_crossbar",
+      "from": [6.85, 5.65, 6.85],
+      "to": [9.15, 6.25, 9.15],
+      "faces": {
+        "down": {"texture": "#copper"},
+        "up": {"texture": "#copper"},
+        "north": {"texture": "#copper"},
+        "south": {"texture": "#copper"},
+        "west": {"texture": "#copper"},
+        "east": {"texture": "#copper"}
+      }
+    },
+    {
+      "name": "dark_receiver_tip",
+      "from": [7, 6.25, 7],
+      "to": [9, 7.25, 9],
+      "faces": {
+        "down": {"texture": "#receiver"},
+        "up": {"texture": "#receiver"},
+        "north": {"texture": "#receiver"},
+        "south": {"texture": "#receiver"},
+        "west": {"texture": "#receiver"},
+        "east": {"texture": "#receiver"}
+      }
+    }
+  ]
+}

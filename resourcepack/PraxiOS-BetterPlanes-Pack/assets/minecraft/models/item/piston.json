@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/piston",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7410036
+      },
+      "model": "praxios_planes:item/airfield_beacon"
+    }
+  ]
+}

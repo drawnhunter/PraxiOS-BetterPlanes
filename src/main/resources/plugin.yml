@@ -1,5 +1,5 @@
 name: PraxiOS-BetterPlanes
-version: '${version}'
+version: '1.1.0'
 main: de.praxios.planes.PraxiOSBetterPlanesPlugin
 api-version: '26.3'
 folia-supported: true
@@ -19,6 +19,7 @@ permissions:
       praxios.planes.craft.kits: true
       praxios.planes.craft.tools: true
       praxios.planes.craft.modules: true
+      praxios.planes.craft.beacons: true
   praxios.planes.rename:
     default: true
   praxios.planes.rename.color:

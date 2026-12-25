@@ -4,7 +4,10 @@ import de.praxios.planes.core.config.ConfigManager;
 import de.praxios.planes.core.scheduler.FoliaScheduler;
 import de.praxios.planes.core.trust.TrustEntry;
 import de.praxios.planes.core.trust.TrustPermission;
+import de.praxios.planes.model.AirfieldBeacon;
 import de.praxios.planes.model.AudioMode;
+import de.praxios.planes.model.BeaconCategory;
+import de.praxios.planes.model.BeaconVisibility;
 import de.praxios.planes.model.ControlProfile;
 import de.praxios.planes.model.PlaneAuditEntry;
 import de.praxios.planes.model.PlaneInstance;
@@ -113,6 +116,14 @@ public final class SqlitePlaneRepository {
             statement.executeUpdate("CREATE TABLE IF NOT EXISTS praxios_plane_logs (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT, plane_uuid TEXT NOT NULL, timestamp INTEGER NOT NULL," +
                     "actor_name TEXT NOT NULL, action TEXT NOT NULL, FOREIGN KEY (plane_uuid) REFERENCES praxios_planes(plane_uuid) ON DELETE CASCADE)");
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS praxios_airfield_beacons (" +
+                    "beacon_uuid TEXT PRIMARY KEY, owner_uuid TEXT NOT NULL, owner_name TEXT NOT NULL," +
+                    "beacon_name TEXT NOT NULL, category TEXT NOT NULL DEFAULT 'RUNWAY'," +
+                    "visibility TEXT NOT NULL DEFAULT 'PRIVATE', world_name TEXT NOT NULL," +
+                    "block_x INTEGER NOT NULL, block_y INTEGER NOT NULL, block_z INTEGER NOT NULL," +
+                    "dish_yaw REAL NOT NULL DEFAULT 0.0, active INTEGER NOT NULL DEFAULT 0," +
+                    "created_at INTEGER NOT NULL, UNIQUE(world_name, block_x, block_y, block_z))");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_beacons_world ON praxios_airfield_beacons(world_name)");
             statement.executeUpdate("CREATE TABLE IF NOT EXISTS praxios_pilot_prefs (" +
                     "player_uuid TEXT PRIMARY KEY, control_profile TEXT NOT NULL DEFAULT 'COMFORT')");
             boolean audioMode = false;
@@ -321,6 +332,58 @@ public final class SqlitePlaneRepository {
                 }
             }
             return entries;
+        });
+    }
+
+    public CompletableFuture<Void> saveBeacon(AirfieldBeacon beacon) {
+        return submit(connection -> {
+            String sql = "INSERT INTO praxios_airfield_beacons (beacon_uuid,owner_uuid,owner_name,beacon_name,category,visibility," +
+                    "world_name,block_x,block_y,block_z,dish_yaw,active,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) " +
+                    "ON CONFLICT(beacon_uuid) DO UPDATE SET owner_uuid=excluded.owner_uuid,owner_name=excluded.owner_name," +
+                    "beacon_name=excluded.beacon_name,category=excluded.category,visibility=excluded.visibility,world_name=excluded.world_name," +
+                    "block_x=excluded.block_x,block_y=excluded.block_y,block_z=excluded.block_z,dish_yaw=excluded.dish_yaw,active=excluded.active";
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, beacon.uuid().toString()); statement.setString(2, beacon.ownerUuid().toString());
+                statement.setString(3, beacon.ownerName()); statement.setString(4, beacon.name());
+                statement.setString(5, beacon.category().name()); statement.setString(6, beacon.visibility().name());
+                statement.setString(7, beacon.worldName()); statement.setInt(8, beacon.blockX());
+                statement.setInt(9, beacon.blockY()); statement.setInt(10, beacon.blockZ());
+                statement.setFloat(11, beacon.dishYaw()); statement.setInt(12, beacon.active() ? 1 : 0);
+                statement.setLong(13, beacon.createdAt()); statement.executeUpdate();
+            }
+            return null;
+        });
+    }
+
+    public CompletableFuture<List<AirfieldBeacon>> loadBeacons() {
+        return submit(connection -> {
+            List<AirfieldBeacon> result = new ArrayList<>();
+            try (PreparedStatement statement = connection.prepareStatement("SELECT * FROM praxios_airfield_beacons ORDER BY beacon_name,beacon_uuid");
+                 ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) result.add(new AirfieldBeacon(UUID.fromString(rows.getString("beacon_uuid")),
+                        UUID.fromString(rows.getString("owner_uuid")), rows.getString("owner_name"), rows.getString("beacon_name"),
+                        BeaconCategory.valueOf(rows.getString("category")), BeaconVisibility.valueOf(rows.getString("visibility")),
+                        rows.getString("world_name"), rows.getInt("block_x"), rows.getInt("block_y"), rows.getInt("block_z"),
+                        rows.getFloat("dish_yaw"), rows.getInt("active") != 0, rows.getLong("created_at")));
+            }
+            return result;
+        });
+    }
+
+    public CompletableFuture<Integer> countPublicBeacons(UUID owner) {
+        return submit(connection -> {
+            try (PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) FROM praxios_airfield_beacons WHERE owner_uuid=? AND visibility='PUBLIC'")) {
+                statement.setString(1, owner.toString());
+                try (ResultSet result = statement.executeQuery()) { result.next(); return result.getInt(1); }
+            }
+        });
+    }
+
+    public CompletableFuture<Void> deleteBeacon(UUID uuid) {
+        return submit(connection -> {
+            try (PreparedStatement statement = connection.prepareStatement("DELETE FROM praxios_airfield_beacons WHERE beacon_uuid=?")) {
+                statement.setString(1, uuid.toString()); statement.executeUpdate(); return null;
+            }
         });
     }
 

@@ -115,7 +115,13 @@ public final class ConfigManager {
     public long chunkLoadCooldown() { return Math.max(1, plugin.getConfig().getLong("chunk-brake.load-cooldown-ticks", 20)); }
     public String modelKey(String id) { return plugin.getConfig().getString("item-models." + id + ".key", "praxios_planes:" + id.toLowerCase(Locale.ROOT)); }
     public float modelId(String id) {
-        int fallback = id.equals("PILOT_BOOK") ? 7410011 : 1;
+        int fallback = switch (id) {
+            case "PILOT_BOOK" -> 7410011;
+            case "AIRFIELD_BEACON" -> 7410036;
+            case "SATELLITE_DISH_OFF" -> 7410037;
+            case "SATELLITE_DISH_ON" -> 7410038;
+            default -> 1;
+        };
         return Math.clamp(plugin.getConfig().getInt("item-models." + id + ".id", fallback), 1, 16777215);
     }
     public boolean fleetLimitEnabled() { return plugin.getConfig().getBoolean("fleet-limit.enabled", false); }
@@ -131,6 +137,14 @@ public final class ConfigManager {
     public double audioVolumeMultiplier() { return Math.clamp(plugin.getConfig().getDouble("audio.master-volume-multiplier", 1.0), 0, 4); }
     public boolean assumePackInstalled() { return plugin.getConfig().getBoolean("audio.assume-pack-installed", false); }
     public boolean vanillaFallbackEnabled() { return plugin.getConfig().getBoolean("audio.vanilla-fallback-enabled", true); }
+    public boolean beaconsEnabled() { return plugin.getConfig().getBoolean("beacons.enabled", true); }
+    public int maxPublicBeaconsPerPlayer() { return Math.clamp(plugin.getConfig().getInt("beacons.max-public-per-player", 2), 0, 100); }
+    public double autopilotHandoverRadius() { return Math.clamp(plugin.getConfig().getDouble("beacons.autopilot-handover-radius", 60.0), 1, 500); }
+    public boolean hangarDockEnabled() { return plugin.getConfig().getBoolean("hangar-dock.enabled", true); }
+    public int dockScanRadiusDefault() { return Math.clamp(plugin.getConfig().getInt("hangar-dock.scan-radius-default", 4), 1, 16); }
+    public int dockScanRadiusCargoTwin() { return Math.clamp(plugin.getConfig().getInt("hangar-dock.scan-radius-cargo-twin", 5), 1, 16); }
+    public int dockTickInterval() { return Math.clamp(plugin.getConfig().getInt("hangar-dock.tick-interval", 10), 1, 200); }
+    public int dockItemsPerCycle() { return Math.clamp(plugin.getConfig().getInt("hangar-dock.items-per-cycle", 4), 1, 64); }
     public boolean resourcePackOnJoin() { return plugin.getConfig().getBoolean("resource-pack.send-on-join", false); }
     public String resourcePackUrl() { return plugin.getConfig().getString("resource-pack.url", ""); }
     public String resourcePackSha1() { return plugin.getConfig().getString("resource-pack.sha1", ""); }

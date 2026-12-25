@@ -135,7 +135,10 @@ public final class CraftingAndStorageGuardListener implements Listener {
     @EventHandler
     public void onCargoClose(InventoryCloseEvent event) {
         PlaneManager.ManagedPlane managed = cargo(event.getInventory().getHolder());
-        if (managed != null) plugin.planeManager().saveCargo(managed);
+        if (managed != null) {
+            plugin.planeManager().saveCargo(managed);
+            plugin.dock().wake(managed);
+        }
     }
 
     private PlaneManager.ManagedPlane cargo(InventoryHolder holder) {

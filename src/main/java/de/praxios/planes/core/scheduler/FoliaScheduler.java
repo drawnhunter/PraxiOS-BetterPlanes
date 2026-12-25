@@ -97,6 +97,15 @@ public final class FoliaScheduler {
         return new ScheduledTaskHandle(handle::cancel);
     }
 
+    public ScheduledTaskHandle runRegionLater(Location location, Runnable task, long delayTicks) {
+        if (folia) {
+            ScheduledTask handle = Bukkit.getRegionScheduler().runDelayed(plugin, location, ignored -> safe(task), Math.max(1, delayTicks));
+            return new ScheduledTaskHandle(handle::cancel);
+        }
+        var handle = Bukkit.getScheduler().runTaskLater(plugin, () -> safe(task), Math.max(1, delayTicks));
+        return new ScheduledTaskHandle(handle::cancel);
+    }
+
     public ScheduledTaskHandle runAsync(Runnable task) {
         if (folia) {
             ScheduledTask handle = Bukkit.getAsyncScheduler().runNow(plugin, ignored -> safe(task));

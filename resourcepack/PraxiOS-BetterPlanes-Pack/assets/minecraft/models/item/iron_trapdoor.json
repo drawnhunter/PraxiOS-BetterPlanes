@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/iron_trapdoor",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7410037
+      },
+      "model": "praxios_planes:item/satellite_dish_off"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7410038
+      },
+      "model": "praxios_planes:item/satellite_dish_on"
+    }
+  ]
+}

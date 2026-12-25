@@ -59,6 +59,7 @@ public final class AviationHubGui extends PraxiOSGui {
         inventory.setItem(32, item(Material.WRITABLE_BOOK, plugin.messages().component("hub.transfer"), List.of(
                 plugin.messages().component(incoming ? "hub.transfer-pending" : "hub.transfer-none"),
                 plugin.messages().component("hub.transfer-action"))));
+        inventory.setItem(33, item(Material.COMPASS, plugin.messages().component("beacon.nav-button"), List.of(plugin.messages().component("beacon.nav-lore"))));
         inventory.setItem(49, item(Material.BARRIER, plugin.messages().component("gui.close"), List.of()));
     }
 
@@ -79,6 +80,7 @@ public final class AviationHubGui extends PraxiOSGui {
                 plugin.messages().send(player, "control-saved", Map.of("profile", next.name()));
             }
             case 31 -> plugin.audio().cycle(player);
+            case 33 -> plugin.guiManager().open(player, new de.praxios.planes.gui.BeaconNavigationGui(plugin));
             case 32 -> {
                 if (right(event.getClick())) plugin.transfers().deny(player);
                 else plugin.transfers().accept(player);
@@ -86,7 +88,7 @@ public final class AviationHubGui extends PraxiOSGui {
             case 49 -> player.closeInventory();
             default -> { }
         }
-        if (slot != 20 && slot != 22 && slot != 24 && slot != 49) {
+        if (slot != 20 && slot != 22 && slot != 24 && slot != 33 && slot != 49) {
             SoundPalette.click(player);
             render(player);
         }

@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 public abstract class PraxiOSGui implements InventoryHolder {
-    public enum GuiType { AVIATION_HUB, DASHBOARD, FLEET, CUSTOMIZATION, RECIPES, TRUST, TRANSFER, AUDIT }
+    public enum GuiType { AVIATION_HUB, DASHBOARD, FLEET, CUSTOMIZATION, RECIPES, TRUST, TRANSFER, AUDIT, BEACON_CONFIG, BEACON_NAVIGATION }
 
     protected final Plugin plugin;
     private final GuiType type;

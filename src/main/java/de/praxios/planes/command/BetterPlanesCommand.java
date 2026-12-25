@@ -49,6 +49,7 @@ public final class BetterPlanesCommand implements CommandExecutor, TabCompleter,
         switch (args[0].toLowerCase(Locale.ROOT)) {
             case "help" -> sender.sendMessage(plugin.messages().list("help"));
             case "recipes" -> { Player player = player(sender); if (player != null) plugin.guiManager().open(player, new RecipeCatalogGui(plugin)); }
+            case "nav" -> navigation(sender, args);
             case "book" -> book(sender);
             case "control" -> control(sender, args);
             case "accept" -> { Player player = player(sender); if (player != null) plugin.transfers().accept(player); }
@@ -140,6 +141,7 @@ public final class BetterPlanesCommand implements CommandExecutor, TabCompleter,
             case "repair_wrench" -> plugin.items().createWrench();
             case "pilot_book" -> plugin.items().createPilotBook();
             case "help_book" -> plugin.items().createHelpBook();
+            case "airfield_beacon" -> plugin.items().createAirfieldBeacon();
             default -> null;
         };
     }
@@ -166,6 +168,17 @@ public final class BetterPlanesCommand implements CommandExecutor, TabCompleter,
         plugin.repository().savePlane(managed.plane(), false);
         plugin.planeManager().audit(managed, player.getName(), "ADMIN_REPAIR");
         plugin.messages().send(player, "admin-repaired");
+    }
+
+    private void navigation(CommandSender sender, String[] args) {
+        Player player = player(sender); if (player == null) return;
+        if (args.length == 2 && args[1].equalsIgnoreCase("off")) {
+            PlaneManager.ManagedPlane managed = plugin.planeManager().targeted(player, 6);
+            if (managed != null) plugin.navigation().off(managed);
+            return;
+        }
+        if (args.length == 1) plugin.guiManager().open(player, new de.praxios.planes.gui.BeaconNavigationGui(plugin));
+        else plugin.messages().send(player, "beacon-nav-usage");
     }
 
     private void book(CommandSender sender) {
@@ -202,7 +215,8 @@ public final class BetterPlanesCommand implements CommandExecutor, TabCompleter,
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
-        if (args.length == 1) return filter(List.of("help", "recipes", "book", "control", "accept", "deny", "give", "part", "module", "wrench", "inspect", "repair", "reload"), args[0]);
+        if (args.length == 1) return filter(List.of("help", "recipes", "nav", "book", "control", "accept", "deny", "give", "part", "module", "wrench", "inspect", "repair", "reload"), args[0]);
+        if (args.length == 2 && args[0].equalsIgnoreCase("nav")) return filter(List.of("off"), args[1]);
         if (args.length == 2 && List.of("give", "part", "module", "wrench", "inspect").contains(args[0].toLowerCase(Locale.ROOT))) return null;
         if (args.length == 2 && args[0].equalsIgnoreCase("control")) return filter(List.of("comfort", "pilot"), args[1]);
         if (args.length == 3 && args[0].equalsIgnoreCase("give")) return filter(List.of(
@@ -211,7 +225,7 @@ public final class BetterPlanesCommand implements CommandExecutor, TabCompleter,
                 "propeller", "wing_set", "fuselage", "light_engine", "heavy_twin_engine",
                 "module_extra_fuel_tank", "module_reinforced_propeller", "module_amphibious_floats",
                 "module_emergency_parachute", "module_autopilot_stabilizer",
-                "repair_wrench", "pilot_book", "help_book"), args[2]);
+                "repair_wrench", "pilot_book", "help_book", "airfield_beacon"), args[2]);
         if (args.length == 3 && args[0].equalsIgnoreCase("part")) return filter(Arrays.stream(CraftPartType.values()).map(Enum::name).toList(), args[2]);
         if (args.length == 3 && args[0].equalsIgnoreCase("module")) return filter(Arrays.stream(UpgradeModule.values()).map(Enum::name).toList(), args[2]);
         if (args.length == 4 && args[0].equalsIgnoreCase("give")) return filter(Arrays.stream(WoodStyle.values()).map(Enum::name).toList(), args[3]);

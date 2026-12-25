@@ -134,6 +134,19 @@ public final class PlaneItemFactory {
         return item;
     }
 
+    public ItemStack createAirfieldBeacon() {
+        ItemStack item = ItemStack.of(Material.PISTON);
+        ItemMeta meta = item.getItemMeta();
+        meta.displayName(name("Airfield Radio Beacon", NamedTextColor.GOLD));
+        meta.lore(List.of(text("Place upright and power with redstone", NamedTextColor.GRAY),
+                text("Right-click: configure beacon", NamedTextColor.DARK_GRAY)));
+        meta.setMaxStackSize(16);
+        meta.getPersistentDataContainer().set(keys.itemType, PersistentDataType.STRING, PlanePdcKeys.ItemType.AIRFIELD_BEACON.name());
+        applyModel(meta, "AIRFIELD_BEACON");
+        item.setItemMeta(meta);
+        return item;
+    }
+
     public ItemStack createWrench() {
         ItemStack item = ItemStack.of(Material.SHEARS);
         ItemMeta meta = item.getItemMeta();
@@ -172,7 +185,8 @@ public final class PlaneItemFactory {
                     .append(Component.newline()).append(Component.newline())
                     .append(Component.text("F = dashboard\nShift = dismount only\nShift-right-click = dashboard on foot."));
             Component second = Component.text("COMFORT\nW: motor + throttle\nS: brake/reverse\nSpace: up\nCtrl: down\n\nPILOT\nCtrl: motor + throttle\nSpace: brake/reverse\nW: nose up\nS: nose down\n\nSpace + Ctrl: autopilot\n/bp control <comfort|pilot>");
-            book.addPages(first, second);
+            Component third = Component.text("BEACONS & DOCKS\n\nPlace an upright piston beacon. Lever = on/off. Right-click to configure. Use /bp nav for GPS.\n\nDocks: Hopper -> Copper = fuel, Hopper -> Iron = load. Floor hopper or hopper under iron = unload. Lever on hopper stops transfers.");
+            book.addPages(first, second, third);
         });
         return item;
     }
