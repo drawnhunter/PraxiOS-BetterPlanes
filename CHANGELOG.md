@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 – 2026-12-25
+
+### Landing and beacon fixes
+
+- Added a guarded touchdown path for steep descents so aircraft level onto solid ground instead of remaining stuck with zero speed and no detected ground.
+- Hardened satellite-dish custom-model metadata and added an explicit vanilla iron-trapdoor texture fallback.
+- Improved legacy message fallback and added localized beacon configuration names and lore for categories and visibility.
+- Added optional Sculk vibration radio waves for online beacons, with exactly one entity task per active dish and immediate shutdown on offline, removal, chunk unload or plugin shutdown.
+
 ## 1.1.0 – 2026-12-25
 
 ### Airfield radio beacons and navigation

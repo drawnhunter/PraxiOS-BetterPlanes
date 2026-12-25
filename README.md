@@ -20,17 +20,17 @@ Optional integrations: Vault, PlaceholderAPI, BlockLords, CannabisCraft and Bett
 
 Download the latest packages from [GitHub Releases](https://github.com/drawnhunter/PraxiOS-BetterPlanes/releases/latest):
 
-- `PraxiOS-BetterPlanes-1.1.0.jar` – server plugin
+- `PraxiOS-BetterPlanes-1.1.1.jar` – server plugin
 - `PraxiOS-BetterPlanes-ResourcePack-26.3.zip` – optional item textures and engine audio
-- `PraxiOS-BetterPlanes-Source-1.1.0.zip` – corresponding AGPL source
-- `PraxiOS-BetterPlanes-1.1.0.zip` – complete bundle
+- `PraxiOS-BetterPlanes-Source-1.1.1.zip` – corresponding AGPL source
+- `PraxiOS-BetterPlanes-1.1.1.zip` – complete bundle
 
 The resource pack is optional. Players without it can use the vanilla audio fallback.
 
 ## Installation
 
 1. Back up the server and `plugins/PraxiOS-BetterPlanes/`.
-2. Place `PraxiOS-BetterPlanes-1.1.0.jar` in `plugins/`.
+2. Place `PraxiOS-BetterPlanes-1.1.1.jar` in `plugins/`.
 3. Start the server with Java 25 and Paper 26.3.
 4. Check the log for `SQLite JDBC verified with SELECT 1; database ready`.
 5. Optionally distribute `PraxiOS-BetterPlanes-ResourcePack-26.3.zip` to players.
@@ -80,6 +80,8 @@ Dashboards more than 12 blocks away or in another world are read-only. Packed ai
 Craft an `AIRFIELD_BEACON` with a redstone torch, compass, copper, copper block and iron, or use `/bp give <player> airfield_beacon`. Place the upward-facing piston with one clear block above it. A lever or another redstone signal extends the piston and brings the satellite dish online.
 
 The owner can right-click the beacon to set its name, category, visibility and dish direction. `PRIVATE`, `SHARED` and `PUBLIC` modes are available; public beacons are limited per player. Normal pistons and iron trapdoors are unaffected by the resource pack.
+
+Online beacons emit optional Sculk vibration waves. Set `beacons.radio-wave-effects: false` to disable them. Wave tasks run only while a dish is online and stop immediately on shutdown, removal or chunk unload.
 
 Use `/bp nav`, the Aviation Hub or cockpit navigation button to select an online beacon in the same world. The compass BossBar shows distance, bearing and turn direction. With an autopilot stabilizer installed and autopilot enabled, the aircraft follows the beacon course and returns control inside the approach radius. `/bp nav off` clears the target. Shutting down or removing a targeted beacon immediately clears navigation.
 
@@ -151,7 +153,7 @@ Both build systems use Java 25.
 ./mvnw clean package -B -ntp
 ```
 
-The Gradle artifact is written to `build/libs/PraxiOS-BetterPlanes-1.1.0.jar`. Maven writes the shaded artifact to `target/PraxiOS-BetterPlanes-1.1.0.jar`. Reproducibility has been verified independently from the extracted source archive with both toolchains.
+The Gradle artifact is written to `build/libs/PraxiOS-BetterPlanes-1.1.1.jar`. Maven writes the shaded artifact to `target/PraxiOS-BetterPlanes-1.1.1.jar`. Reproducibility has been verified independently from the extracted source archive with both toolchains.
 
 Run the sound pipeline with:
 
@@ -171,4 +173,4 @@ A small visual wobble may remain during acceleration. It was reviewed during the
 
 PraxiOS: Better Planes is licensed under **GNU AGPL-3.0-or-later**. See [LICENSE](LICENSE) and [NOTICE.txt](NOTICE.txt).
 
-The corresponding source is supplied in this repository and as `PraxiOS-BetterPlanes-Source-1.1.0.zip` in each release. Third-party components retain their respective licenses.
+The corresponding source is supplied in this repository and as `PraxiOS-BetterPlanes-Source-1.1.1.zip` in each release. Third-party components retain their respective licenses.

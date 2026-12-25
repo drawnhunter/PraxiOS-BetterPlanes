@@ -138,6 +138,7 @@ public final class ConfigManager {
     public boolean assumePackInstalled() { return plugin.getConfig().getBoolean("audio.assume-pack-installed", false); }
     public boolean vanillaFallbackEnabled() { return plugin.getConfig().getBoolean("audio.vanilla-fallback-enabled", true); }
     public boolean beaconsEnabled() { return plugin.getConfig().getBoolean("beacons.enabled", true); }
+    public boolean radioWaveEffects() { return plugin.getConfig().getBoolean("beacons.radio-wave-effects", true); }
     public int maxPublicBeaconsPerPlayer() { return Math.clamp(plugin.getConfig().getInt("beacons.max-public-per-player", 2), 0, 100); }
     public double autopilotHandoverRadius() { return Math.clamp(plugin.getConfig().getDouble("beacons.autopilot-handover-radius", 60.0), 1, 500); }
     public boolean hangarDockEnabled() { return plugin.getConfig().getBoolean("hangar-dock.enabled", true); }

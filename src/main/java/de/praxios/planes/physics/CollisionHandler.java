@@ -12,7 +12,9 @@ import org.bukkit.block.Block;
 import org.bukkit.util.Vector;
 
 public final class CollisionHandler {
-    public record Movement(Location location, boolean collision, double damage) { }
+    public record Movement(Location location, boolean collision, double damage, boolean touchdown) {
+        public Movement(Location location, boolean collision, double damage) { this(location, collision, damage, false); }
+    }
     private final PraxiOSBetterPlanesPlugin plugin;
 
     public CollisionHandler(PraxiOSBetterPlanesPlugin plugin) { this.plugin = plugin; }
@@ -28,6 +30,11 @@ public final class CollisionHandler {
             vertical.setYaw(desired.getYaw());
             vertical.setPitch(desired.getPitch());
             if (clearVolume(plane, vertical)) return new Movement(vertical, false, 0);
+            Location touchdown = findTouchdown(plane, current, desired);
+            if (touchdown != null) {
+                double damage = hard ? Math.max(0, (speedPerTick - .25) * 85.0) : 0;
+                return new Movement(touchdown, true, damage, true);
+            }
         }
         if (plane.onGround() && Math.abs(plane.speedBps()) < 6.0) {
             Location stepped = desired.clone().add(0, plugin.config().maxStepHeight(), 0);
@@ -38,6 +45,31 @@ public final class CollisionHandler {
         stopped.setYaw(desired.getYaw());
         stopped.setPitch(desired.getPitch());
         return new Movement(stopped, true, damage);
+    }
+
+    private Location findTouchdown(PlaneInstance plane, Location current, Location desired) {
+        double distance = current.getY() - desired.getY();
+        int steps = Math.max(1, (int) Math.ceil(distance / .05));
+        for (int step = 1; step <= steps; step++) {
+            Location probe = current.clone();
+            probe.setY(current.getY() - distance * step / steps);
+            probe.setYaw(desired.getYaw());
+            probe.setPitch(desired.getPitch());
+            if (clearVolume(plane, probe)) continue;
+            double landingY = Math.floor(probe.getY() + .05) + 1.0;
+            if (landingY < probe.getY() || landingY > current.getY()) return null;
+            Location landing = current.clone();
+            landing.setY(landingY);
+            landing.setYaw(desired.getYaw());
+            landing.setPitch(desired.getPitch());
+            return clearVolume(plane, landing) && supported(landing) ? landing : null;
+        }
+        return null;
+    }
+
+    private static boolean supported(Location location) {
+        Block under = location.clone().subtract(0, .15, 0).getBlock();
+        return under.isSolid() || under.getType() == Material.WATER || location.getBlock().getType() == Material.WATER;
     }
 
     private boolean clearVolume(PlaneInstance plane, Location location) {

@@ -134,6 +134,11 @@ public final class FlightPhysicsEngine {
         }
 
         CollisionHandler.Movement movement = collisions.move(plane, current, desired);
+        if (movement.touchdown()) {
+            plane.onGround(true);
+            plane.pitch(0);
+            plane.roll(0);
+        }
         if (movement.collision()) {
             plane.speedBps(0);
             if (movement.damage() > 0) {

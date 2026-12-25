@@ -1,6 +1,7 @@
 package de.praxios.planes.physics;
 
 import de.praxios.planes.PraxiOSBetterPlanesPlugin;
+import de.praxios.planes.core.scheduler.ScheduledTaskHandle;
 import de.praxios.planes.model.AirfieldBeacon;
 import de.praxios.planes.model.BeaconCategory;
 import de.praxios.planes.model.BeaconVisibility;
@@ -8,6 +9,8 @@ import de.praxios.planes.storage.PlanePdcKeys;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.Vibration;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.type.Piston;
 import org.bukkit.entity.Display;
@@ -24,7 +27,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class BeaconManager {
@@ -36,6 +38,7 @@ public final class BeaconManager {
     private final Map<UUID, AirfieldBeacon> beacons = new ConcurrentHashMap<>();
     private final Map<BlockKey, UUID> blocks = new ConcurrentHashMap<>();
     private final Map<UUID, ItemDisplay> dishes = new ConcurrentHashMap<>();
+    private final Map<UUID, ScheduledTaskHandle> waveTasks = new ConcurrentHashMap<>();
 
     public BeaconManager(PraxiOSBetterPlanesPlugin plugin) { this.plugin = plugin; }
 
@@ -93,6 +96,7 @@ public final class BeaconManager {
             blocks.remove(BlockKey.of(beacon.location()));
             plugin.navigation().onBeaconLost(id);
         }
+        stopWave(id);
         ItemDisplay dish = dishes.remove(id);
         if (dish != null && dish.isValid()) dish.remove();
         plugin.repository().deleteBeacon(id);
@@ -109,7 +113,10 @@ public final class BeaconManager {
 
     public void unloadChunk(Chunk chunk) {
         for (AirfieldBeacon beacon : beacons.values()) {
-            if (beacon.worldName().equals(chunk.getWorld().getName()) && beacon.blockX() >> 4 == chunk.getX() && beacon.blockZ() >> 4 == chunk.getZ()) dishes.remove(beacon.uuid());
+            if (beacon.worldName().equals(chunk.getWorld().getName()) && beacon.blockX() >> 4 == chunk.getX() && beacon.blockZ() >> 4 == chunk.getZ()) {
+                stopWave(beacon.uuid());
+                dishes.remove(beacon.uuid());
+            }
         }
     }
 
@@ -153,6 +160,7 @@ public final class BeaconManager {
         found.sort(java.util.Comparator.comparing(ItemDisplay::getUniqueId));
         for (int i = 1; i < found.size(); i++) found.get(i).remove();
         if (!found.isEmpty()) dishes.put(beacon.uuid(), found.getFirst());
+        stopWave(beacon.uuid());
         applyDisplay(beacon);
     }
 
@@ -181,15 +189,18 @@ public final class BeaconManager {
     private void applyDisplay(AirfieldBeacon beacon) {
         spawnDish(beacon);
         ItemDisplay display = dishes.get(beacon.uuid());
-        if (display == null || !display.isValid()) return;
+        if (display == null || !display.isValid()) {
+            stopWave(beacon.uuid());
+            return;
+        }
         ItemStack item = ItemStack.of(Material.IRON_TRAPDOOR);
         String model = beacon.active() ? "SATELLITE_DISH_ON" : "SATELLITE_DISH_OFF";
-        item.editMeta(meta -> {
-            var component = meta.getCustomModelDataComponent();
-            component.setStrings(List.of(plugin.config().modelKey(model)));
-            component.setFloats(List.of(plugin.config().modelId(model)));
-            meta.setCustomModelDataComponent(component);
-        });
+        var meta = item.getItemMeta();
+        var component = meta.getCustomModelDataComponent();
+        component.setStrings(List.of(plugin.config().modelKey(model)));
+        component.setFloats(List.of(plugin.config().modelId(model)));
+        meta.setCustomModelDataComponent(component);
+        item.setItemMeta(meta);
         display.setItemStack(item);
         display.setBrightness(beacon.active() ? new Display.Brightness(12, 15) : null);
         float scale = beacon.active() ? .90f : .82f;
@@ -199,6 +210,35 @@ public final class BeaconManager {
         display.setInterpolationDuration(4);
         display.setTransformation(new Transformation(new Vector3f(), rotation, new Vector3f(scale, scale, scale), new Quaternionf()));
         display.teleport(displayLocation(beacon));
+        syncWaveTask(beacon, display);
+    }
+
+    private void syncWaveTask(AirfieldBeacon beacon, ItemDisplay display) {
+        if (!beacon.active() || !plugin.config().radioWaveEffects()) {
+            stopWave(beacon.uuid());
+            return;
+        }
+        waveTasks.computeIfAbsent(beacon.uuid(), id -> plugin.scheduler().repeatEntity(display, () -> emitWave(id, display), 40, () -> waveTasks.remove(id)));
+    }
+
+    private void emitWave(UUID id, ItemDisplay display) {
+        AirfieldBeacon beacon = beacons.get(id);
+        if (beacon == null || !beacon.active() || !display.isValid() || !plugin.config().radioWaveEffects()) {
+            stopWave(id);
+            return;
+        }
+        int direction = Math.floorMod(display.getTicksLived() / 40, 4);
+        double dx = direction == 0 ? 2.5 : direction == 2 ? -2.5 : 0;
+        double dz = direction == 1 ? 2.5 : direction == 3 ? -2.5 : 0;
+        Location origin = display.getLocation().add(0, .35, 0);
+        Location destination = origin.clone().add(dx, .1, dz);
+        var vibration = new Vibration(new Vibration.Destination.BlockDestination(destination), 40);
+        origin.getWorld().spawnParticle(Particle.VIBRATION, origin, 1, vibration);
+    }
+
+    private void stopWave(UUID id) {
+        ScheduledTaskHandle task = waveTasks.remove(id);
+        if (task != null) task.cancel();
     }
 
     private static Location displayLocation(AirfieldBeacon beacon) {
@@ -206,6 +246,8 @@ public final class BeaconManager {
     }
 
     public void shutdown() {
+        for (ScheduledTaskHandle task : waveTasks.values()) task.cancel();
+        waveTasks.clear();
         beacons.clear();
         blocks.clear();
         dishes.clear();

@@ -21,6 +21,7 @@ public final class MessageManager {
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
     private YamlConfiguration messages;
     private YamlConfiguration fallback;
+    private YamlConfiguration bundledEnglish;
 
     public MessageManager(JavaPlugin plugin, ConfigManager config) {
         this.plugin = plugin;
@@ -29,6 +30,7 @@ public final class MessageManager {
     }
 
     public void reload() {
+        bundledEnglish = readBundled("messages_en.yml");
         load("en");
         fallback = messages;
         load(config.language());
@@ -39,18 +41,26 @@ public final class MessageManager {
         File file = new File(plugin.getDataFolder(), name);
         if (!file.exists()) plugin.saveResource(name, false);
         messages = YamlConfiguration.loadConfiguration(file);
+        YamlConfiguration defaults = readBundled(name);
+        if (defaults != null) messages.setDefaults(defaults);
+    }
+
+    private YamlConfiguration readBundled(String name) {
         var resource = plugin.getResource(name);
-        if (resource != null) {
-            try (var reader = new InputStreamReader(resource, StandardCharsets.UTF_8)) {
-                messages.setDefaults(YamlConfiguration.loadConfiguration(reader));
-            } catch (Exception exception) {
-                plugin.getLogger().warning("Could not load message defaults " + name + ": " + exception.getMessage());
-            }
+        if (resource == null) return null;
+        try (var reader = new InputStreamReader(resource, StandardCharsets.UTF_8)) {
+            return YamlConfiguration.loadConfiguration(reader);
+        } catch (Exception exception) {
+            plugin.getLogger().warning("Could not load message defaults " + name + ": " + exception.getMessage());
+            return null;
         }
     }
 
     public Component component(String key, Map<String, String> placeholders) {
-        String value = messages.getString(key, fallback.getString(key, key));
+        String value = messages.getString(key, null);
+        if (value == null && fallback != null) value = fallback.getString(key, null);
+        if ((value == null || key.equals(value)) && bundledEnglish != null) value = bundledEnglish.getString(key, value);
+        if (value == null) value = key;
         TagResolver[] tags = placeholders.entrySet().stream().map(entry -> Placeholder.unparsed(entry.getKey(), entry.getValue())).toArray(TagResolver[]::new);
         return miniMessage.deserialize(value, tags);
     }

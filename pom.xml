@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>de.praxios</groupId>
     <artifactId>PraxiOS-BetterPlanes</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
     <packaging>jar</packaging>
     <name>PraxiOS-BetterPlanes</name>
     <properties>
@@ -25,7 +25,7 @@
         <dependency><groupId>org.xerial</groupId><artifactId>sqlite-jdbc</artifactId><version>3.54.1.0</version><classifier>natives-android</classifier></dependency>
     </dependencies>
     <build>
-        <finalName>PraxiOS-BetterPlanes-1.1.0</finalName>
+        <finalName>PraxiOS-BetterPlanes-1.1.1</finalName>
         <resources>
             <resource><directory>src/main/resources</directory><filtering>true</filtering></resource>
             <resource><directory>${project.basedir}</directory><includes><include>LICENSE</include><include>NOTICE.txt</include></includes><filtering>false</filtering></resource>

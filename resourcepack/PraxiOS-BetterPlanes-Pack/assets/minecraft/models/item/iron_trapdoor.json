@@ -1,5 +1,8 @@
 {
   "parent": "minecraft:block/iron_trapdoor",
+  "textures": {
+    "texture": "minecraft:block/iron_trapdoor"
+  },
   "overrides": [
     {
       "predicate": {

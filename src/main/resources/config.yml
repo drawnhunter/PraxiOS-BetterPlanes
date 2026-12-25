@@ -17,6 +17,7 @@ audio:
   vanilla-fallback-enabled: true
 beacons:
   enabled: true
+  radio-wave-effects: true
   max-public-per-player: 2
   autopilot-handover-radius: 60.0
 hangar-dock:
