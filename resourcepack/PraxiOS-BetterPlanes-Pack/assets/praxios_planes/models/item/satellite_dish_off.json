@@ -3,7 +3,7 @@
   "textures": {
     "copper": "minecraft:block/copper_block",
     "iron": "minecraft:block/iron_block",
-    "dish": "praxios_planes:item/satellite_dish_off",
+    "dish": "praxios_planes:block/satellite_dish_off",
     "receiver": "minecraft:block/coal_block",
     "particle": "minecraft:block/copper_block"
   },

@@ -94,6 +94,8 @@ public final class PlaneManager {
     private final Map<UUID, PlaneTowSession> towSessions = new ConcurrentHashMap<>();
     private final Map<UUID, ScheduledTaskHandle> refuelTasks = new ConcurrentHashMap<>();
     private final Set<UUID> pendingPlacements = ConcurrentHashMap.newKeySet();
+    private final Map<UUID, UUID> duplicateRoots = new ConcurrentHashMap<>();
+    private final Set<UUID> duplicateLogs = ConcurrentHashMap.newKeySet();
     private final FlightPhysicsEngine physics;
     private volatile boolean shuttingDown;
 
@@ -231,12 +233,22 @@ public final class PlaneManager {
 
     public ManagedPlane registerLoaded(ItemDisplay root, List<Entity> children) {
         if (shuttingDown) return null;
+        UUID knownConflict = duplicateRoots.get(root.getUniqueId());
+        if (knownConflict != null) {
+            ManagedPlane duplicate = planes.get(knownConflict);
+            if (duplicate != null) duplicate.conflict = true;
+            return null;
+        }
         try {
             PlaneInstance plane = plugin.pdcSerializer().readRoot(root);
             ManagedPlane duplicate = planes.get(plane.planeUuid());
-            if (duplicate != null && duplicate.rig().root().getUniqueId() != root.getUniqueId()) {
+            if (duplicate != null) {
+                if (duplicate.rig().root().getUniqueId().equals(root.getUniqueId())) return duplicate;
                 duplicate.conflict = true;
-                plugin.getLogger().severe("Duplicate plane roots for " + plane.planeUuid() + "; both roots are locked, none deleted");
+                duplicateRoots.put(root.getUniqueId(), plane.planeUuid());
+                if (duplicateLogs.add(plane.planeUuid())) {
+                    plugin.getLogger().severe("Duplicate plane roots for " + plane.planeUuid() + "; both roots are locked, none deleted");
+                }
                 return null;
             }
             PlaneDisplayRig rig = PlaneDisplayRig.adopt(root, plugin.pdcKeys(), type -> plugin.config().settings(type).customModelData());
@@ -330,7 +342,7 @@ public final class PlaneManager {
     public void unloadChunk(Chunk chunk) {
         for (ManagedPlane managed : loadedPlanes()) {
             Location location = managed.rig().root().getLocation();
-            if (location.getWorld() != chunk.getWorld() || location.getChunk() != chunk) continue;
+            if (location.getWorld() != chunk.getWorld() || location.getBlockX() >> 4 != chunk.getX() || location.getBlockZ() >> 4 != chunk.getZ()) continue;
             cancelDisassembly(managed, false);
             stopEngine(managed);
             stopTow(managed);
@@ -365,6 +377,8 @@ public final class PlaneManager {
         refuelTasks.clear();
         plugin.dock().shutdown();
         controlProfiles.clear();
+        duplicateRoots.clear();
+        duplicateLogs.clear();
     }
 
     public boolean hasPermission(Player player, ManagedPlane managed, TrustPermission permission) {

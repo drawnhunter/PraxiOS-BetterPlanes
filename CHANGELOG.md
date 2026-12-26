@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 – 2026-12-26
+
+### Critical idle-performance fix
+
+- Removed synchronous `Location#getChunk()` calls from the chunk-unload path; chunk ownership now uses coordinate comparisons only and cannot trigger an unload/load feedback loop.
+- Duplicate plane roots are recognized by UUID value, remembered per root entity and logged only once per plane conflict. Both roots remain locked and none is automatically deleted.
+
 ## 1.1.1 – 2026-12-25
 
 ### Landing and beacon fixes

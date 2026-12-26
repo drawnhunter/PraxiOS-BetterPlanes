@@ -20,17 +20,17 @@ Optional integrations: Vault, PlaceholderAPI, BlockLords, CannabisCraft and Bett
 
 Download the latest packages from [GitHub Releases](https://github.com/drawnhunter/PraxiOS-BetterPlanes/releases/latest):
 
-- `PraxiOS-BetterPlanes-1.1.1.jar` – server plugin
+- `PraxiOS-BetterPlanes-1.1.2.jar` – server plugin
 - `PraxiOS-BetterPlanes-ResourcePack-26.3.zip` – optional item textures and engine audio
-- `PraxiOS-BetterPlanes-Source-1.1.1.zip` – corresponding AGPL source
-- `PraxiOS-BetterPlanes-1.1.1.zip` – complete bundle
+- `PraxiOS-BetterPlanes-Source-1.1.2.zip` – corresponding AGPL source
+- `PraxiOS-BetterPlanes-1.1.2.zip` – complete bundle
 
 The resource pack is optional. Players without it can use the vanilla audio fallback.
 
 ## Installation
 
 1. Back up the server and `plugins/PraxiOS-BetterPlanes/`.
-2. Place `PraxiOS-BetterPlanes-1.1.1.jar` in `plugins/`.
+2. Place `PraxiOS-BetterPlanes-1.1.2.jar` in `plugins/`.
 3. Start the server with Java 25 and Paper 26.3.
 4. Check the log for `SQLite JDBC verified with SELECT 1; database ready`.
 5. Optionally distribute `PraxiOS-BetterPlanes-ResourcePack-26.3.zip` to players.
@@ -153,7 +153,7 @@ Both build systems use Java 25.
 ./mvnw clean package -B -ntp
 ```
 
-The Gradle artifact is written to `build/libs/PraxiOS-BetterPlanes-1.1.1.jar`. Maven writes the shaded artifact to `target/PraxiOS-BetterPlanes-1.1.1.jar`. Reproducibility has been verified independently from the extracted source archive with both toolchains.
+The Gradle artifact is written to `build/libs/PraxiOS-BetterPlanes-1.1.2.jar`. Maven writes the shaded artifact to `target/PraxiOS-BetterPlanes-1.1.2.jar`. Reproducibility has been verified independently from the extracted source archive with both toolchains.
 
 Run the sound pipeline with:
 
@@ -173,4 +173,4 @@ A small visual wobble may remain during acceleration. It was reviewed during the
 
 PraxiOS: Better Planes is licensed under **GNU AGPL-3.0-or-later**. See [LICENSE](LICENSE) and [NOTICE.txt](NOTICE.txt).
 
-The corresponding source is supplied in this repository and as `PraxiOS-BetterPlanes-Source-1.1.1.zip` in each release. Third-party components retain their respective licenses.
+The corresponding source is supplied in this repository and as `PraxiOS-BetterPlanes-Source-1.1.2.zip` in each release. Third-party components retain their respective licenses.

@@ -1,5 +1,5 @@
 name: PraxiOS-BetterPlanes
-version: '1.1.1'
+version: '1.1.2'
 main: de.praxios.planes.PraxiOSBetterPlanesPlugin
 api-version: '26.3'
 folia-supported: true
